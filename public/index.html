@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NgingetIn — Teman Pengingat Tugasmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-mobile">
+  <!-- Animated Logo Splash / Login Transition Overlay -->
+  <div id="auth-splash-overlay" class="auth-splash-overlay" aria-hidden="true">
+    <div class="splash-card">
+      <div class="splash-logo-wrap">
+        <div class="splash-pulse-ring"></div>
+        <div class="splash-logo-box">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path class="draw-box" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            <path class="draw-check" d="M9 11l3 3L22 4"></path>
+          </svg>
+        </div>
+      </div>
+      <h2 class="splash-title" aria-label="NgingetIn">
+        <span class="splash-char" style="--i:0">N</span><span class="splash-char" style="--i:1">g</span><span class="splash-char" style="--i:2">i</span><span class="splash-char" style="--i:3">n</span><span class="splash-char" style="--i:4">g</span><span class="splash-char" style="--i:5">e</span><span class="splash-char" style="--i:6">t</span><span class="splash-char accent-char" style="--i:7">I</span><span class="splash-char accent-char" style="--i:8">n</span>
+      </h2>
+      <p class="splash-subtitle">Teman Pengingat Tugasmu</p>
+      <div class="splash-loader-wrap">
+        <div class="splash-loader-track">
+          <div id="splash-loader-fill" class="splash-loader-fill"></div>
+        </div>
+        <div class="splash-loader-meta">
+          <span id="splash-status" class="splash-status">Memuat ruang kerjamu...</span>
+          <span id="splash-percent" class="splash-percent">1%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Desktop Sidebar (visible in Desktop Mode) -->
+    <aside class="desktop-sidebar" aria-label="Navigasi Desktop">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">NgingetIn</h1>
+          <p class="brand-subtitle">Deadline Manager</p>
+        </div>
+      </div>
+
+      <button id="sidebar-add-btn" class="sidebar-cta">
+        <span>+</span> Tambah Tugas
+      </button>
+
+      <nav class="sidebar-nav">
+        <button class="side-nav-item active" data-tab="home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Home</span>
+        </button>
+        <button class="side-nav-item" data-tab="tugas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          <span>Daftar Tugas</span>
+        </button>
+        <button class="side-nav-item" data-tab="kalender">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>Kalender</span>
+        </button>
+        <button class="side-nav-item" data-tab="kelompok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Kelompok</span>
+        </button>
+        <button class="side-nav-item" data-tab="pengaturan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-user-box" id="sidebar-user-box">
+        <!-- Populated by JS -->
+      </div>
+    </aside>
+
+    <!-- Main App Wrapper -->
+    <div class="app-main-wrap">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-top-row">
+          <div class="brand-wrap mobile-only-brand">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">NgingetIn</h1>
+              <p class="brand-subtitle">Teman Pengingat Tugasmu</p>
+            </div>
+          </div>
+
+          <div class="desktop-only-title">
+            <h2 id="desktop-page-title" class="desktop-title-text">Ringkasan Hari Ini</h2>
+            <p id="desktop-page-sub" class="desktop-sub-text">Pantau semua deadline kuliahmu dalam satu dasbor</p>
+          </div>
+
+          <div class="header-actions">
+            <!-- Layout Mode Switcher (Mobile vs Desktop) -->
+            <div class="mode-switch-pill" role="group" aria-label="Pilih mode tampilan">
+              <button type="button" class="mode-btn active" data-viewmode="mobile" title="Mode Mobile">📱 <span class="mode-lbl">Mobile</span></button>
+              <button type="button" class="mode-btn" data-viewmode="desktop" title="Mode Desktop">🖥️ <span class="mode-lbl">Desktop</span></button>
+            </div>
+
+            <button id="btn-auth-header" class="auth-header-btn" title="Masuk atau Daftar">
+              <span id="header-auth-label">Masuk</span>
+            </button>
+
+            <button id="btn-notif" class="icon-btn" title="Notifikasi Pengingat" aria-label="Buka Notifikasi">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span id="notif-dot" class="notif-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content -->
+      <main id="main-content" class="main-content">
+        <!-- TAB 1: HOME -->
+        <section id="tab-home" class="tab-panel active" aria-label="Beranda">
+          <!-- Greeting & Progress Banner -->
+          <div id="home-hero" class="home-hero">
+            <div class="greeting-row">
+              <div>
+                <p id="greeting-text" class="greeting-name">Halo, Tamu (Guest)!</p>
+                <p id="greeting-sub" class="greeting-sub">Masuk atau daftar agar tugas tersimpan di akunmu.</p>
+              </div>
+              <button id="btn-hero-auth" class="persona-pill clickable-pill">Mode Guest · Masuk</button>
+            </div>
+            <div class="progress-card">
+              <div class="progress-header">
+                <span class="progress-label">Progres Penyelesaian</span>
+                <span id="progress-count" class="progress-count">0 dari 0 Selesai</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-grid-layout">
+            <div class="home-col-main">
+              <div class="section-header">
+                <h2 class="section-title">Tugas Mendesak</h2>
+                <button class="text-link" data-nav="tugas">Lihat semua →</button>
+              </div>
+              <div id="home-urgent-list" class="task-list"></div>
+
+              <div class="section-header" style="margin-top: 22px;">
+                <h2 class="section-title">Tugas Mendatang</h2>
+                <span id="upcoming-badge" class="count-pill">0</span>
+              </div>
+              <div id="home-upcoming-list" class="task-list"></div>
+            </div>
+
+            <div class="home-col-side">
+              <!-- Focus Mode Quick Card -->
+              <div class="focus-banner" id="btn-open-focus-quick">
+                <div class="focus-banner-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div class="focus-banner-text">
+                  <strong>Mode Fokus (Pomodoro)</strong>
+                  <span>Sesi 25 menit bebas distraksi untuk tugas terdekat</span>
+                </div>
+                <span class="focus-banner-arrow">Mulai →</span>
+              </div>
+
+              <!-- Quick Summary Widget (Enhanced for Desktop & Mobile) -->
+              <div class="quick-stats-card">
+                <h3 class="settings-heading">Ringkasan Cepat</h3>
+                <div class="stats-mini-grid">
+                  <div class="stat-box stat-red">
+                    <strong id="stat-urgent-num">0</strong>
+                    <span>Mendesak</span>
+                  </div>
+                  <div class="stat-box stat-teal">
+                    <strong id="stat-active-num">0</strong>
+                    <span>Aktif</span>
+                  </div>
+                  <div class="stat-box stat-green">
+                    <strong id="stat-done-num">0</strong>
+                    <span>Selesai</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: TUGAS -->
+        <section id="tab-tugas" class="tab-panel" aria-label="Daftar Tugas">
+          <div class="toolbar-row">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="search-input" type="search" placeholder="Cari judul tugas atau mata kuliah..." aria-label="Cari tugas" />
+            </div>
+
+            <div class="filter-scroll" role="tablist" aria-label="Filter status tugas">
+              <button class="filter-chip active" data-filter="all">Semua</button>
+              <button class="filter-chip" data-filter="urgent">Mendesak</button>
+              <button class="filter-chip" data-filter="high">Prioritas Tinggi</button>
+              <button class="filter-chip" data-filter="done">Selesai</button>
+            </div>
+          </div>
+
+          <div id="all-tasks-list" class="task-list desktop-grid-2"></div>
+        </section>
+
+        <!-- TAB 3: KALENDER -->
+        <section id="tab-kalender" class="tab-panel" aria-label="Kalender Deadline">
+          <div class="calendar-split-layout">
+            <div class="calendar-card">
+              <div class="cal-header">
+                <button id="cal-prev" class="cal-nav-btn" aria-label="Bulan sebelumnya">‹</button>
+                <h2 id="cal-month-label" class="cal-month-title">Oktober 2026</h2>
+                <button id="cal-next" class="cal-nav-btn" aria-label="Bulan berikutnya">›</button>
+              </div>
+              <div class="cal-weekdays">
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+              </div>
+              <div id="cal-grid" class="cal-grid"></div>
+              <div class="cal-legend">
+                <span><i class="dot dot-red"></i> Mendesak</span>
+                <span><i class="dot dot-yellow"></i> Mendekati</span>
+                <span><i class="dot dot-teal"></i> Aman</span>
+              </div>
+            </div>
+
+            <div class="calendar-tasks-col">
+              <div class="section-header">
+                <h2 id="cal-selected-title" class="section-title">Deadline Tanggal Ini</h2>
+              </div>
+              <div id="cal-tasks-list" class="task-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: KELOMPOK -->
+        <section id="tab-kelompok" class="tab-panel" aria-label="Tugas Kelompok">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Koordinasi Kelompok</h2>
+              <p class="section-desc">Pembagian peran &amp; tenggat internal anti-miskomunikasi</p>
+            </div>
+            <button id="btn-add-group" class="btn-small-teal">+ Proyek</button>
+          </div>
+          <div id="group-tasks-list" class="task-list desktop-grid-2"></div>
+        </section>
+
+        <!-- TAB 5: PENGATURAN -->
+        <section id="tab-pengaturan" class="tab-panel" aria-label="Pengaturan">
+          <div class="settings-grid-layout">
+            <div class="settings-card">
+              <h2 class="settings-heading">Akun &amp; Status Sesi</h2>
+              <div id="settings-auth-box" class="settings-auth-box"></div>
+            </div>
+
+            <div class="settings-card">
+              <h2 class="settings-heading">Mode Tampilan (Layout)</h2>
+              <p class="settings-sub">Pilih tata letak antarmuka sesuai perangkat yang dipakai</p>
+              <div class="persona-switch">
+                <button type="button" class="persona-btn mode-setting-btn active" data-viewmode="mobile">
+                  <strong>📱 Mode Mobile</strong>
+                  <span>Frame ringkas &amp; Bottom Nav</span>
+                </button>
+                <button type="button" class="persona-btn mode-setting-btn" data-viewmode="desktop">
+                  <strong>🖥️ Mode Desktop</strong>
+                  <span>Sidebar &amp; Dasbor 2 Kolom</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h2 class="settings-heading">Pengingat Bertingkat Default</h2>
+              <p class="settings-sub">Otomatis aktif saat membuat tugas baru</p>
+              <label class="toggle-row">
+                <span>H-3 Hari (Persiapan Awal)</span>
+                <input type="checkbox" id="pref-h3" checked />
+              </label>
+              <label class="toggle-row">
+                <span>H-1 Hari (Fokus Draf)</span>
+                <input type="checkbox" id="pref-h1" checked />
+              </label>
+              <label class="toggle-row">
+                <span>2 Jam Sebelum (Kritis)</span>
+                <input type="checkbox" id="pref-h2j" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Efek Suara Chime Saat Selesai</span>
+                <input type="checkbox" id="pref-sound" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Mode Gelap (Dark Mode)</span>
+                <input type="checkbox" id="pref-dark" />
+              </label>
+            </div>
+
+            <div class="settings-card">
+              <h2 class="settings-heading">Mata Kuliah Terdaftar</h2>
+              <div id="courses-chip-list" class="courses-manage"></div>
+              <div class="add-course-row">
+                <input id="new-course-input" type="text" placeholder="Tambah mata kuliah baru..." />
+                <button id="btn-add-course" class="btn-small-teal">Tambah</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Floating Action Button (+ Tambah Tugas) -->
+    <button id="fab-add" class="fab-add" aria-label="Tambah Tugas Baru" title="Tambah Tugas Baru">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <!-- Mobile Bottom Navigation Bar (5 Core Items) -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button class="nav-item active" data-tab="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="tugas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        <span>Tugas</span>
+      </button>
+      <button class="nav-item" data-tab="kalender">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Kalender</span>
+      </button>
+      <button class="nav-item" data-tab="kelompok">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <span>Kelompok</span>
+      </button>
+      <button class="nav-item" data-tab="pengaturan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>Pengaturan</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Backdrop Overlay -->
+    <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+    <!-- Modal: Auth (Login & Register + Guest) -->
+    <div id="modal-auth" class="center-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Akun NgingetIn</h3>
+        <button class="close-btn" data-close="modal-auth" aria-label="Tutup">✕</button>
+      </div>
+      <div class="segmented-control" style="margin-bottom: 14px;">
+        <button type="button" class="seg-btn auth-tab-btn active" data-authtab="login">Masuk</button>
+        <button type="button" class="seg-btn auth-tab-btn" data-authtab="register">Daftar Baru</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email Mahasiswa</label>
+          <input id="login-email" type="email" placeholder="nama@kampus.ac.id" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Minimal 4 karakter" required />
+        </div>
+        <div id="login-error" class="inline-alert" role="alert"></div>
+        <button type="submit" class="btn-primary-full">MASUK KE AKUN</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="form-register" style="display: none;" novalidate>
+        <div class="form-group">
+          <label for="reg-name">Nama Lengkap / Panggilan</label>
+          <input id="reg-name" type="text" placeholder="Contoh: Lukman Nul Hakim" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" placeholder="lukman@kampus.ac.id" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-role">Status / Kesibukan</label>
+          <select id="reg-role">
+            <option value="Mahasiswa Aktif">Mahasiswa Aktif</option>
+            <option value="Aktif Organisasi">Aktif Organisasi</option>
+            <option value="Kuliah Sambil Kerja">Kuliah Sambil Kerja</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Buat Password</label>
+          <input id="reg-password" type="password" placeholder="Minimal 4 karakter" required />
+        </div>
+        <div id="reg-error" class="inline-alert" role="alert"></div>
+        <button type="submit" class="btn-primary-full">DAFTAR &amp; MASUK</button>
+      </form>
+
+      <button type="button" id="btn-continue-guest" class="guest-link-btn">
+        Lanjutkan sebagai Tamu (Mode Guest)
+      </button>
+    </div>
+
+    <!-- Bottom Sheet / Modal: Tambah Tugas -->
+    <div id="sheet-add-task" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="sheet-title">Tambah Tugas Baru</h3>
+        <button class="close-btn" data-close="sheet-add-task" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-add-task" novalidate>
+        <div class="form-group">
+          <label for="input-title">Judul Tugas</label>
+          <input id="input-title" type="text" placeholder="Contoh: Makalah Pengantar Bisnis" required />
+        </div>
+        <div class="form-group">
+          <label for="input-course">Mata Kuliah</label>
+          <input id="input-course" list="course-datalist" type="text" placeholder="Pilih atau ketik nama mata kuliah..." required />
+          <datalist id="course-datalist"></datalist>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="input-date">Tanggal Deadline</label>
+            <input id="input-date" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="input-time">Jam</label>
+            <input id="input-time" type="time" value="23:59" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tingkat Prioritas</label>
+          <div class="segmented-control" id="priority-segment">
+            <button type="button" class="seg-btn" data-val="Tinggi">Tinggi</button>
+            <button type="button" class="seg-btn active" data-val="Sedang">Sedang</button>
+            <button type="button" class="seg-btn" data-val="Rendah">Rendah</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Pengingat Bertingkat</label>
+          <div class="reminder-checks">
+            <label class="check-pill"><input type="checkbox" id="chk-h3" checked /> H-3 Hari</label>
+            <label class="check-pill"><input type="checkbox" id="chk-h1" checked /> H-1 Hari</label>
+            <label class="check-pill"><input type="checkbox" id="chk-h2j" checked /> 2 Jam</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="input-notes">Catatan (Opsional)</label>
+          <input id="input-notes" type="text" placeholder="Contoh: Kumpulkan PDF ke e-learning" />
+        </div>
+        <div id="form-error" class="inline-alert" role="alert"></div>
+        <button type="submit" class="btn-primary-full">SIMPAN TUGAS</button>
+      </form>
+    </div>
+
+    <!-- Modal: Notifikasi Bertingkat -->
+    <div id="modal-notif" class="center-modal" role="dialog" aria-modal="true" aria-labelledby="notif-modal-title">
+      <div class="modal-header">
+        <h3 id="notif-modal-title">Pengingat Bertingkat</h3>
+        <button class="close-btn" data-close="modal-notif" aria-label="Tutup">✕</button>
+      </div>
+      <div id="notif-list" class="notif-list"></div>
+    </div>
+
+    <!-- Modal: Detail Tugas & Mode Fokus -->
+    <div id="modal-detail" class="center-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+      <div class="modal-header">
+        <h3 id="detail-modal-title">Detail Tugas</h3>
+        <button class="close-btn" data-close="modal-detail" aria-label="Tutup">✕</button>
+      </div>
+      <div id="detail-body"></div>
+    </div>
+
+    <!-- Modal: Tambah Tugas Kelompok -->
+    <div id="modal-group" class="center-modal" role="dialog" aria-modal="true" aria-labelledby="group-modal-title">
+      <div class="modal-header">
+        <h3 id="group-modal-title">Tambah Proyek Kelompok</h3>
+        <button class="close-btn" data-close="modal-group" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-add-group" novalidate>
+        <div class="form-group">
+          <label for="grp-title">Nama Proyek / Tugas</label>
+          <input id="grp-title" type="text" placeholder="Contoh: Presentasi Studi Kasus UI/UX" required />
+        </div>
+        <div class="form-group">
+          <label for="grp-course">Mata Kuliah</label>
+          <input id="grp-course" type="text" placeholder="Contoh: Interaksi Manusia & Komputer" required />
+        </div>
+        <div class="form-group">
+          <label for="grp-deadline">Tenggat Internal Kelompok</label>
+          <input id="grp-deadline" type="date" required />
+        </div>
+        <div class="form-group">
+          <label for="grp-roles">Pembagian Peran (pisahkan dengan koma)</label>
+          <input id="grp-roles" type="text" value="Ketua, Riset, Desain, Presentasi" />
+        </div>
+        <button type="submit" class="btn-primary-full">BUAT PROYEK KELOMPOK</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "ngingetin-app",
+  "version": "1.0.0",
+  "description": "NgingetIn: Aplikasi Web Pengingat Deadline Tugas Mahasiswa (Node.js + Express)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
